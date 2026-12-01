@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Bella Consentino</title>
+  <meta name="description" content="All of Bella's creative projects.">
+  <link rel="icon" href="assets/shapes/peace.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://use.typekit.net/crs5tgp.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html"><img class="logo__mark" src="assets/shapes/peace.svg" alt="">Bella Consentino</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span><span class="sr-only">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" data-parallax-scope>
+      <div class="rays" data-rotate="0.03" aria-hidden="true"></div>
+      <span class="float" style="--x:9%;--y:22%;--s:52px" data-speed="0.08" aria-hidden="true"><img src="assets/shapes/starburst.svg" alt=""></span>
+      <span class="float" style="--x:87%;--y:22%;--s:34px" data-speed="0.08" aria-hidden="true"><img src="assets/shapes/starburst-gold.svg" alt=""></span>
+      <div class="container">
+        <h1 class="page-title extrude">Projects</h1>
+        <!-- SWAP: optional intro line -->
+        <p class="page-lede">A collection of things I've made. Pick one to read the whole story.</p>
+      </div>
+    </section>
+
+    <!-- Cards are generated from js/projects-data.js -->
+    <section class="container" data-parallax-scope style="position:relative;isolation:isolate">
+      <div id="project-grid" class="project-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p class="footer__big">Thanks for stopping by!</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer__small">© <span data-year></span> Bella Consentino. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/projects-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

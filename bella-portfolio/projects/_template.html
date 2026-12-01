@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SWAP: project title -->
+  <title>Project Title — Bella Consentino</title>
+  <meta name="description" content="A short description of this project.">
+  <link rel="icon" href="../assets/shapes/peace.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://use.typekit.net/crs5tgp.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!--
+  HOW TO MAKE A NEW PROJECT PAGE
+  1. Copy this file and rename it, e.g. projects/my-new-project.html
+  2. Set data-project on <body> below to the same name (without .html)
+  3. Add a matching entry in js/projects-data.js (slug: "my-new-project")
+  4. Put images in assets/images/ and reference them as ../assets/images/your-file.jpg
+  5. Build the body from the BLOCKS below — copy, paste, reorder, or delete any of them.
+-->
+<body data-root="../" data-project="project-one">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="../index.html"><img class="logo__mark" src="../assets/shapes/peace.svg" alt="">Bella Consentino</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span><span class="sr-only">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <!-- ===== TITLE ===== -->
+      <header class="project-header" data-parallax-scope>
+        <div class="rays" data-rotate="0.03" aria-hidden="true"></div>
+        <span class="float" style="--x:8%;--y:22%;--s:48px" data-speed="0.08" aria-hidden="true"><img src="../assets/shapes/flower.svg" alt=""></span>
+        <span class="float" style="--x:88%;--y:22%;--s:32px" data-speed="0.08" aria-hidden="true"><img src="../assets/shapes/sparkle.svg" alt=""></span>
+        <div class="container">
+          <a class="back-link" href="../projects.html">← All projects</a>
+          <h1 class="project-title">Project Title</h1>
+          <div class="project-meta">
+            <span class="pill pill--sky">Category</span>
+            <span class="pill pill--outline">2026</span>
+            <!-- add more pills for tools, role, client, etc. -->
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== HERO IMAGE ===== -->
+      <figure class="project-hero reveal">
+        <img src="../assets/images/placeholder.svg" alt="Describe the hero image">
+        <figcaption>Caption for the hero image.</figcaption>
+      </figure>
+
+      <!-- ===== BODY ===== -->
+      <div class="prose">
+
+        <!-- BLOCK: intro paragraph (the first paragraph is set a little larger) -->
+        <p>Open with a short summary of the project: what it is, who it was for, and the idea behind it.</p>
+
+        <!-- BLOCK: section header -->
+        <h2>Section Header</h2>
+
+        <!-- BLOCK: body text (add as many <p> as you like) -->
+        <p>Body text goes here. Talk about the process, the challenges, the decisions you made, and what you learned along the way.</p>
+        <p>Another paragraph of body text.</p>
+
+        <!-- BLOCK: single image with caption  (for a tall/portrait photo use class="media media--tall") -->
+        <figure class="media reveal">
+          <img src="../assets/images/placeholder.svg" alt="Describe the image">
+          <figcaption>Caption for this image.</figcaption>
+        </figure>
+
+        <!-- BLOCK: smaller sub-header (optional) -->
+        <h3>Smaller sub-header</h3>
+        <p>More body text.</p>
+
+        <!-- BLOCK: two images side by side (add a third <figure> for three) -->
+        <div class="media-row reveal">
+          <figure class="media">
+            <img src="../assets/images/placeholder.svg" alt="Describe the image">
+            <figcaption>Caption for the left image.</figcaption>
+          </figure>
+          <figure class="media">
+            <img src="../assets/images/placeholder.svg" alt="Describe the image">
+            <figcaption>Caption for the right image.</figcaption>
+          </figure>
+        </div>
+
+        <h2>Another Section</h2>
+        <p>Body text for this section.</p>
+
+        <!-- BLOCK: larger image (e.g. the final result) -->
+        <figure class="media media--wide reveal">
+          <img src="../assets/images/placeholder.svg" alt="Describe the image">
+          <figcaption>Caption for the wide image.</figcaption>
+        </figure>
+
+        <!-- BLOCK: pull quote (optional) -->
+        <blockquote class="pullquote">A highlight or key idea from this project.</blockquote>
+
+        <h2>Outcome</h2>
+        <p>Wrap up with the result, the reception, or what you'd do next.</p>
+      </div>
+    </article>
+
+    <!-- "Next project" link fills in automatically -->
+    <nav id="project-next" class="project-next" aria-label="Next project"></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p class="footer__big">Thanks for stopping by!</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <p class="footer__small">© <span data-year></span> Bella Consentino. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/projects-data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

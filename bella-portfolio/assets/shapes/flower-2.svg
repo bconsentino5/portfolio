@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+  <g fill="#F44708">
+    <circle id="p" cx="0" cy="-27" r="20"/>
+    <use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/>
+    <use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/>
+  </g>
+  <circle r="14" fill="#FAA613"/>
+</svg>
