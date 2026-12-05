@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio Desk — project builder</title>
+  <link rel="icon" href="../assets/shapes/peace.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://use.typekit.net/crs5tgp.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { font-size: 1rem; }
+    .desk-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: .9rem var(--gutter); border-bottom: 3px solid var(--wine); background: var(--paper);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .desk-top h1 { font-size: 1.5rem; margin: 0; display: flex; align-items: center; gap: .6rem; }
+    .desk-top h1 img { width: 32px; }
+    .desk-top p { margin: 0; font-style: italic; font-size: .95rem; }
+    .desk {
+      display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 2rem;
+      padding: 1.5rem var(--gutter) 4rem; align-items: start;
+    }
+    .panel {
+      background: var(--cream); border: 3px solid var(--wine); border-radius: 16px;
+      padding: 1.2rem 1.3rem 1.4rem; margin-bottom: 1.4rem;
+    }
+    .panel h2 {
+      font-size: 1.05rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 1rem;
+      display: flex; align-items: center; gap: .55rem;
+    }
+    .panel h2 .num {
+      display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--flame); color: var(--cream); font-size: .85rem; letter-spacing: 0;
+    }
+    .hint { font-size: .9rem; font-style: italic; opacity: .8; margin: -.4rem 0 .9rem; }
+    .field { display: grid; gap: .3rem; margin-bottom: .85rem; }
+    .field > span { font-family: var(--font-head); font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+    .field small { font-size: .82rem; opacity: .75; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--wine);
+      background: #fff; border: 2px solid var(--wine); border-radius: 10px; padding: .55rem .7rem;
+    }
+    textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+    input:focus, textarea:focus, select:focus { outline: 3px solid var(--marigold); outline-offset: 1px; }
+    .check { display: flex; align-items: center; gap: .55rem; margin: .3rem 0 .6rem; font-size: .98rem; }
+    .check input { width: 18px; height: 18px; accent-color: var(--flame); }
+
+    .drop {
+      display: grid; grid-template-columns: 84px 1fr; gap: .8rem; align-items: center;
+      border: 2px dashed var(--wine); border-radius: 12px; padding: .6rem; cursor: pointer; background: #fff;
+    }
+    .drop:hover { background: #fff8ec; }
+    .drop.is-over { background: var(--marigold); }
+    .drop .thumb {
+      width: 84px; height: 62px; border-radius: 8px; background: var(--paper-deep) center / cover no-repeat;
+      display: grid; place-items: center; font-size: 1.4rem;
+    }
+    .drop .meta { font-size: .9rem; line-height: 1.35; }
+    .drop .meta b { font-family: var(--font-head); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; display: block; }
+    .drop input { display: none; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem; cursor: pointer;
+      font-family: var(--font-head); font-weight: 800; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase;
+      padding: .55rem 1rem; border-radius: 999px; border: 2px solid var(--wine); background: var(--cream); color: var(--wine);
+      transition: transform .2s var(--ease-bounce), background .2s;
+    }
+    .btn:hover { background: var(--marigold); transform: translateY(-2px); }
+    .btn--primary { background: var(--flame); color: var(--cream); }
+    .btn--primary:hover { background: var(--brick); }
+    .btn--small { padding: .3rem .65rem; font-size: .7rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+    .block {
+      border: 2px solid var(--wine); border-radius: 12px; background: #fff; padding: .8rem .9rem .9rem; margin-bottom: .8rem;
+    }
+    .block__bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
+    .block__type { font-family: var(--font-head); font-weight: 800; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--flame); }
+    .block__tools { display: flex; gap: .3rem; }
+    .icon-btn {
+      width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--wine); background: var(--cream);
+      font-weight: 800; cursor: pointer; color: var(--wine); line-height: 1;
+    }
+    .icon-btn:hover { background: var(--marigold); }
+    .row-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .row-imgs .drop { grid-template-columns: 56px 1fr; padding: .4rem; }
+    .row-imgs .drop .thumb { width: 56px; height: 44px; }
+    .block small { font-size: .82rem; opacity: .75; }
+    .add-bar { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+
+    .plist { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+    .plist li {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem;
+      background: #fff; border: 2px solid var(--wine); border-radius: 10px; padding: .45rem .6rem;
+    }
+    .plist li.is-new { background: #fff1d6; }
+    .plist li.is-removed { opacity: .45; text-decoration: line-through; }
+    .plist .t { font-family: var(--font-head); font-weight: 800; font-size: .92rem; }
+    .plist .s { font-size: .8rem; opacity: .7; }
+    .plist .tools { display: flex; gap: .25rem; align-items: center; }
+    .star { cursor: pointer; font-size: 1.15rem; background: none; border: 0; color: var(--wine); opacity: .35; }
+    .star.on { color: var(--flame); opacity: 1; }
+
+    .preview-col { position: sticky; top: 84px; }
+    .tabs { display: flex; gap: .4rem; margin-bottom: .7rem; }
+    .tabs .btn[aria-pressed="true"] { background: var(--wine); color: var(--cream); }
+    .frame-box {
+      border: 3px solid var(--wine); border-radius: 16px; overflow: hidden; background: #fff;
+      height: calc(100vh - 170px); min-height: 420px;
+    }
+    .frame-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .card-stage { background: var(--wine); padding: 2rem; display: grid; place-items: center; height: 100%; overflow: auto; }
+    .card-stage .label { width: 340px; max-width: 100%; }
+
+    .status { font-size: .92rem; margin-top: .7rem; min-height: 1.4em; }
+    .status.err { color: var(--brick); font-weight: 600; }
+    .steps { margin: .4rem 0 0; padding-left: 1.2rem; font-size: .95rem; }
+    .steps li { margin-bottom: .35rem; }
+    code { font-size: .88em; background: var(--paper-deep); padding: .05em .35em; border-radius: 4px; }
+    @media (max-width: 1000px) {
+      .desk { grid-template-columns: 1fr; }
+      .preview-col { position: static; }
+      .frame-box { height: 70vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="desk-top">
+    <h1><img src="../assets/shapes/peace.svg" alt="">Studio Desk</h1>
+    <p>Private project builder: everything stays on this computer until you upload the files it makes.</p>
+  </header>
+
+  <main class="desk">
+    <!-- ================= LEFT: THE FORM ================= -->
+    <div>
+      <section class="panel">
+        <h2><span class="num">0</span>Start</h2>
+        <div class="btn-row">
+          <button class="btn" type="button" id="btn-new">New project</button>
+          <label class="btn" for="open-file">Edit a desk-made project…</label>
+          <input id="open-file" type="file" accept=".html" hidden>
+          <button class="btn" type="button" id="btn-restore" hidden>Restore unsaved draft</button>
+        </div>
+        <p class="status" id="start-status"></p>
+      </section>
+
+      <section class="panel">
+        <h2><span class="num">1</span>The basics</h2>
+        <label class="field"><span>Project title *</span><input type="text" data-field="title" placeholder="Walnut Side Table"></label>
+        <label class="field"><span>Page address</span><input type="text" data-field="slug" placeholder="walnut-side-table"><small>Becomes <code>yoursite.com/projects/<b id="slug-preview">…</b>.html</code>. Filled in from the title automatically.</small></label>
+        <div class="row">
+          <label class="field"><span>Category</span><input type="text" data-field="category" placeholder="Woodworking" list="cat-list"></label>
+          <label class="field"><span>Year</span><input type="text" data-field="year" placeholder="2026"></label>
+        </div>
+        <datalist id="course-list"><option value="Materials Studies &amp; Practice (ATLS 3710)"></datalist>
+        <datalist id="cat-list">
+          <option value="Woodworking"><option value="3D Modeling"><option value="3D Printing"><option value="Laser Cutting"><option value="Painting"><option value="Furniture"><option value="Product Design">
+        </datalist>
+        <label class="field"><span>Summary</span><textarea data-field="blurb" rows="2" placeholder="One or two sentences about what this project is."></textarea><small>First row of the quick-facts table, and the text on the project card.</small></label>
+        <label class="check"><input type="checkbox" data-field="featured"> Feature on the home page (the first 3 featured projects show there)</label>
+      </section>
+
+      <section class="panel">
+        <h2><span class="num">2</span>Quick facts</h2>
+        <p class="hint">Shown as a table at the top of the page. Leave any row blank to skip it.</p>
+        <div class="row">
+          <label class="field"><span>Role</span><input type="text" data-field="role" placeholder="Solo project"></label>
+          <label class="field"><span>Timeline</span><input type="text" data-field="timeline" placeholder="About 8 hours, September 2026"></label>
+        </div>
+        <div class="row">
+          <label class="field"><span>Course</span><input type="text" data-field="course" placeholder="Materials Studies &amp; Practice (ATLS 3710)" list="course-list"></label>
+          <label class="field"><span>Where</span><input type="text" data-field="where" placeholder="The BTU woodshop"></label>
+        </div>
+        <label class="field"><span>Materials</span><input type="text" data-field="materials" placeholder="Walnut, wood glue, linseed oil"></label>
+        <label class="field"><span>Tools</span><input type="text" data-field="tools" placeholder="Table saw, band saw, chisels…"></label>
+      </section>
+
+      <section class="panel">
+        <h2><span class="num">3</span>Cover images</h2>
+        <p class="hint">Big photos are resized automatically. Use ONE photo for the hero (no collages), cropped tight and horizontal: it's shown at 16:9 with no caption. A close crop of the best detail works great.</p>
+        <div class="field"><span>Hero image * (top of the project page)</span><div class="drop" data-img="hero"></div></div>
+        <label class="field"><span>Hero description (alt)</span><input type="text" data-field="heroAlt" placeholder="Walnut side table with a lower shelf"></label>
+        <label class="check"><input type="checkbox" data-field="useHeroAsPreview"> Use the hero image on the project card too</label>
+        <div class="field" id="preview-field"><span>Card image</span><div class="drop" data-img="preview"></div></div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="num">4</span>The story, start to finish</h2>
+        <p class="hint">Go in order: sketches → process → final result. Each Section adds a button to the mini nav under the title. Add sections below in any order. Text supports <code>**bold**</code>, <code>*italic*</code> and <code>[link text](https://…)</code>. A blank line starts a new paragraph.</p>
+        <div id="blocks"></div>
+        <div class="add-bar">
+          <button class="btn btn--small" type="button" data-add="h2">+ Section</button>
+          <button class="btn btn--small" type="button" data-add="text">+ Text</button>
+          <button class="btn btn--small" type="button" data-add="image">+ Image</button>
+          <button class="btn btn--small" type="button" data-add="row">+ Row of images</button>
+          <button class="btn btn--small" type="button" data-add="video">+ Video</button>
+          <button class="btn btn--small" type="button" data-add="h3">+ Sub-header</button>
+          <button class="btn btn--small" type="button" data-add="quote">+ Quote</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="num">5</span>Project list</h2>
+        <p class="hint">This is the order projects appear on the site. ★ = featured on the home page. Removing hides a project from the site (its page file isn't deleted).</p>
+        <ul class="plist" id="plist"></ul>
+      </section>
+
+      <section class="panel">
+        <h2><span class="num">6</span>Download &amp; upload</h2>
+        <div class="btn-row">
+          <button class="btn btn--primary" type="button" id="btn-export">Download update (.zip)</button>
+          <button class="btn" type="button" id="btn-list-only">Only update project list</button>
+        </div>
+        <p class="status" id="export-status"></p>
+        <ol class="steps">
+          <li>Unzip the download. It has the same folders as your site (<code>projects/</code>, <code>js/</code>, <code>assets/images/</code>).</li>
+          <li>Copy those folders into your site folder and choose <b>Replace</b> when asked.</li>
+          <li>Upload the changed files to your host (or drag the whole site folder in again).</li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- ================= RIGHT: LIVE PREVIEW ================= -->
+    <div class="preview-col">
+      <div class="tabs">
+        <button class="btn btn--small" type="button" data-tab="page" aria-pressed="true">Project page</button>
+        <button class="btn btn--small" type="button" data-tab="card" aria-pressed="false">Project card</button>
+      </div>
+      <div class="frame-box" id="frame-page"><iframe id="preview" title="Project page preview"></iframe></div>
+      <div class="frame-box" id="frame-card" hidden><div class="card-stage" id="card-stage"></div></div>
+    </div>
+  </main>
+
+  <script src="../js/projects-data.js"></script>
+  <script src="desk.js"></script>
+</body>
+</html>

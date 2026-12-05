@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SWAP: project title -->
+  <title>Project Title — Bella Consentino</title>
+  <meta name="description" content="A short description of this project.">
+  <link rel="icon" href="../assets/shapes/peace.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://use.typekit.net/crs5tgp.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!--
+  HOW TO MAKE A NEW PROJECT PAGE
+  1. Copy this file and rename it, e.g. projects/my-new-project.html
+  2. Set data-project on <body> below to the same name (without .html)
+  3. Add a matching entry in js/projects-data.js (slug: "my-new-project")
+  4. Put images in assets/images/<slug>/ and reference them as ../assets/images/<slug>/file.jpg
+  5. Build the body from the blocks below — copy, paste, reorder, or delete any of them.
+     Style rules: horizontal single images, rows of images read horizontal, one caption per row,
+     Title Case section headings, no caption on the hero.
+-->
+<body data-root="../" data-project="project-one">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="../index.html"><img class="logo__mark" src="../assets/shapes/peace.svg" alt="">Bella Consentino</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span><span class="sr-only">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <!-- ===== TITLE + MINI NAV (each link jumps to a section id below) ===== -->
+      <header class="project-header" data-parallax-scope>
+        <div class="rays" data-rotate="0.03" aria-hidden="true"></div>
+        <span class="float" style="--x:8%;--y:22%;--s:48px" data-speed="0.08" aria-hidden="true"><img src="../assets/shapes/flower.svg" alt=""></span>
+        <span class="float" style="--x:88%;--y:22%;--s:32px" data-speed="0.08" aria-hidden="true"><img src="../assets/shapes/sparkle.svg" alt=""></span>
+        <div class="container">
+          <a class="back-link" href="../projects.html">← All projects</a>
+          <h1 class="project-title">Project Title</h1>
+          <nav class="project-nav" aria-label="Sections">
+            <a href="#brief">Brief</a>
+            <a href="#process">Process</a>
+            <a href="#result">Result</a>
+            <a href="#takeaways">Takeaways</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- ===== HERO: ONE photo (no collage), no caption, cropped tight and horizontal (16:9) ===== -->
+      <figure class="project-hero reveal">
+        <img src="../assets/images/placeholder.svg" alt="Describe the hero image">
+      </figure>
+
+      <div class="prose">
+        <!-- ===== QUICK FACTS (the Summary row replaces an intro paragraph) ===== -->
+        <dl class="facts" id="overview">
+          <dt>Summary</dt><dd>One or two sentences about what this project is.</dd>
+          <dt>Role</dt><dd>Solo project</dd>
+          <dt>Timeline</dt><dd>About X hours, Month Year</dd>
+          <dt>Course</dt><dd>Course name</dd>
+          <dt>Where</dt><dd>Where you made it</dd>
+          <dt>Materials</dt><dd>…</dd>
+          <dt>Tools</dt><dd>…</dd>
+        </dl>
+
+        <!-- ===== SECTIONS: Title Case headings, each with an id the mini nav links to ===== -->
+        <h2 id="brief">The Brief</h2>
+        <p>Body text.</p>
+
+        <h2 id="process">Process</h2>
+        <p>Body text.</p>
+
+        <!-- Single image: always shown horizontal (3:2) -->
+        <figure class="media reveal">
+          <img src="../assets/images/placeholder.svg" alt="Describe the image" loading="lazy">
+          <figcaption>Caption.</figcaption>
+        </figure>
+
+        <!-- Row of 2–4 images with ONE caption. gallery--n2/n3/n4 = how many.
+             Add gallery--tall for portrait tiles (4:5) or gallery--square (1:1); default is landscape (4:3). -->
+        <figure class="gallery gallery--n3 reveal">
+          <div class="gallery__imgs">
+            <img src="../assets/images/placeholder.svg" alt="" loading="lazy">
+            <img src="../assets/images/placeholder.svg" alt="" loading="lazy">
+            <img src="../assets/images/placeholder.svg" alt="" loading="lazy">
+          </div>
+          <figcaption>Tell viewers something they can't see in the photos (how, why, what went wrong). A little humor is welcome.</figcaption>
+        </figure>
+
+        <h3>Smaller Sub-Header</h3>
+        <p>Body text.</p>
+
+        <h2 id="result">Final Result</h2>
+        <p>Body text.</p>
+
+        <h2 id="takeaways">What I Took Away</h2>
+        <p>Body text.</p>
+      </div>
+    </article>
+
+    <!-- "Next project" link fills in automatically -->
+    <nav id="project-next" class="project-next" aria-label="Next project"></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p class="footer__big">Thanks for stopping by!</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <p class="footer__small">© <span data-year></span> Bella Consentino. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/projects-data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
